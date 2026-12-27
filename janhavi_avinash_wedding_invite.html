@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#6f1727">
+<title>Janhavi & Avinash — Wedding Invitation</title>
+<style>
+:root{--red:#741b2b;--red2:#4f101e;--ivory:#fff8ec;--paper:#f8eddf;--blush:#e9b9bd;--ink:#54202b;--gold:#b68a55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ead9d0;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input{font:inherit}
+.page{width:min(100%,360px);min-height:100vh;margin:0 auto;background:var(--ivory);overflow:hidden;position:relative;box-shadow:0 0 35px #4b172522}
+main{padding:22px 18px 44px}
+.cover{position:fixed;z-index:20;inset:0;margin:auto;width:min(100%,360px);height:100dvh;background:radial-gradient(circle at 50% 35%,#9b3445,#641426 72%);display:grid;place-items:center;padding:22px;transition:opacity .9s,visibility .9s}
+.cover.opened{opacity:0;visibility:hidden;pointer-events:none}
+.envelope-wrap{width:100%;max-width:310px;text-align:center;position:relative}
+.cover-kicker{color:#f4d9c9;letter-spacing:3px;font-size:10px;text-transform:uppercase;margin-bottom:24px}
+.envelope{height:205px;position:relative;cursor:pointer;filter:drop-shadow(0 16px 13px #28071166);perspective:800px}
+.env-back{position:absolute;inset:0;background:#f7e9d8;border-radius:5px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f4e5d3,#e9d1bc);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;inset:0;background:#e6cbb6;clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform .8s ease;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--red);color:#f8e7d5;border:1px solid #d6b58b;display:grid;place-items:center;font-size:19px;box-shadow:0 2px 7px #5b1c25}
+.envelope.is-open .env-flap{transform:rotateX(180deg)}
+.envelope.is-open .seal{opacity:0;transition:opacity .2s}
+.cover-names{color:#fff3e8;font-size:30px;line-height:1.2;margin:22px 0 8px}
+.cover-hint{color:#f1d8c8;font-size:12px;letter-spacing:1.4px}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petal{position:absolute;top:-20px;width:10px;height:15px;background:#e8aeb5;border-radius:90% 10% 90% 10%;opacity:.9;animation:fall 3.6s linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:0}}
+.hero{text-align:center;padding:30px 8px 25px;position:relative;border:1px solid #dfc4ac;outline:1px solid #ead8c8;outline-offset:5px;background:linear-gradient(150deg,#fffaf1,#f8ecdf);margin:9px 0 27px}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9a5a5d}
+h1{font-size:42px;line-height:.98;font-weight:normal;color:var(--red);margin:17px 0 10px}
+.amp{font-size:22px;color:#bd8d73;font-style:italic}
+.subtitle{font-size:13px;letter-spacing:1px}
+.floral{width:100%;height:74px;margin:6px auto;color:#b66b72}
+.floral svg{height:100%;width:100%}
+.section-title{text-align:center;color:var(--red);font-size:23px;font-weight:normal;margin:30px 0 13px}
+.invite-copy{text-align:center;font-size:14px;line-height:1.7;margin:0 auto 20px;max-width:285px}
+.date-card{border:1px solid #d8bba6;background:#fffaf2;text-align:center;padding:17px 12px;margin:16px 0 24px;box-shadow:4px 4px 0 #f0dfd0;cursor:pointer}
+.date-card small{letter-spacing:2px;text-transform:uppercase;color:#a46a67;font-size:10px}
+.date-big{font-size:27px;color:var(--red);margin:7px 0}
+.date-card p{margin:4px;font-size:13px}
+.tap-note{font-size:10px;color:#9b7770;margin-top:9px}
+.events-head{text-align:center;margin:30px 0 10px}
+.events-head h2{font-weight:normal;font-size:23px;color:var(--red);margin:0 0 5px}
+.events-head p{font-size:11px;color:#986b68;margin:0}
+.event-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 16px;touch-action:pan-x;scrollbar-width:thin}
+.event-card{flex:0 0 82%;scroll-snap-align:center;background:#f5e4dc;border:1px solid #dfc0b1;padding:19px 16px;min-height:155px;text-align:center;position:relative}
+.event-card:before{content:"";position:absolute;inset:5px;border:1px solid #e7c9bd;pointer-events:none}
+.event-card .event-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#a05c65}
+.event-card h3{font-weight:normal;font-size:23px;color:var(--red);margin:12px 0 7px}
+.event-card p{font-size:13px;line-height:1.5;margin:4px}
+.venue{background:#fff8ef;padding:18px 15px;text-align:center;border-top:1px solid #e5cdbb;border-bottom:1px solid #e5cdbb;font-size:14px;line-height:1.65}
+.venue strong{font-weight:normal;color:var(--red);font-size:18px}
+.rsvp{background:#f8ece3;padding:20px 16px;margin:25px 0 18px;border:1px solid #e1c6b5}
+.rsvp h2{text-align:center;font-size:24px;font-weight:normal;color:var(--red);margin:0 0 6px}
+.rsvp .sub{text-align:center;font-size:12px;margin:0 0 18px}
+label{display:block;font-size:12px;margin:12px 0 5px}
+input,select{width:100%;border:1px solid #d8b9a9;background:#fffdf8;padding:12px;border-radius:0;color:var(--ink);font-size:14px}
+.choices{display:flex;gap:10px}
+.choice{flex:1;display:flex;align-items:center;gap:7px;border:1px solid #d8b9a9;background:#fffdf8;padding:10px;font-size:13px}
+.choice input{width:auto;margin:0;accent-color:var(--red)}
+.btn{border:0;background:var(--red);color:#fff7ec;padding:13px 14px;width:100%;margin-top:15px;letter-spacing:.5px;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--red);border:1px solid var(--red);margin-top:9px}
+.status{font-size:12px;line-height:1.5;text-align:center;min-height:18px;margin:10px 0 0}
+.wa-link{display:none;text-align:center;color:#176b3b;font-size:13px;margin-top:12px;overflow-wrap:anywhere}
+.admin{border-top:1px dashed #d8b9a9;padding-top:18px;margin-top:30px}
+.admin summary{font-size:12px;color:#9a6c68;text-align:center;cursor:pointer;letter-spacing:1px}
+.admin-panel{padding-top:12px}
+.guest-total{text-align:center;font-size:24px;color:var(--red);padding:10px}
+footer{text-align:center;padding:15px 0 5px;font-size:12px;color:#986a68}
+.tiny-flower{color:#c48787;font-size:20px;letter-spacing:8px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="cover" id="cover" aria-label="Wedding invitation envelope">
+    <div class="petals" id="petals"></div>
+    <div class="envelope-wrap">
+      <div class="cover-kicker">A little note, sealed with love</div>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation">
+        <div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div>
+        <div class="seal">J&nbsp;♥&nbsp;A</div>
+      </div>
+      <div class="cover-names">Janhavi <span style="font-style:italic;color:#efc9b8">&</span> Avinash</div>
+      <div class="cover-hint">TAP THE ENVELOPE TO OPEN</div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Together with our families</div>
+      <div class="floral" aria-hidden="true"><svg viewBox="0 0 320 80" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M160 74 C145 52 130 45 105 36 M160 74 C175 52 190 45 215 36 M160 74V25"/><g fill="#e9b9bd"><path d="M105 36c-17-18-31 4-13 13 8 4 13-5 13-13Z"/><path d="M215 36c17-18 31 4 13 13-8 4-13-5-13-13Z"/><path d="M160 25c-18-17-30 6-12 14 7 3 12-5 12-14Z"/><path d="M160 25c18-17 30 6 12 14-7 3-12-5-12-14Z"/></g><path d="M105 36q-15-17-24-4M215 36q15-17 24-4M160 55q-16-13-24-5M160 55q16-13 24-5"/></svg></div>
+      <div class="eyebrow">Request the pleasure of your company</div>
+      <h1>Janhavi<br><span class="amp">&</span><br>Avinash</h1>
+      <div class="subtitle">ARE GETTING MARRIED</div>
+      <div class="tiny-flower" style="margin-top:15px">❀ ✿ ❀</div>
+    </section>
+
+    <p class="invite-copy">With the blessings of our loved ones, we invite you to join us as we celebrate the beginning of our forever.</p>
+
+    <div class="date-card" id="dateCard" role="button" tabindex="0" aria-label="Add wedding date to calendar">
+      <small>Save the date</small>
+      <div class="date-big">20 January 2027</div>
+      <p>Wednesday · 12:00 PM</p>
+      <div class="tap-note">TAP TO ADD TO YOUR CALENDAR</div>
+    </div>
+
+    <div class="events-head"><h2>The Celebration</h2><p>Swipe to view the event</p></div>
+    <div class="event-rail" aria-label="Swipeable wedding events">
+      <article class="event-card">
+        <div class="event-label">The Wedding Ceremony</div>
+        <h3>Janhavi & Avinash</h3>
+        <p>20 January 2027</p><p>12:00 PM</p>
+        <p style="margin-top:12px;color:#8b4c55">A day of promises, joy & togetherness</p>
+      </article>
+    </div>
+
+    <div class="venue">
+      <div class="tiny-flower">❀</div>
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#a46b68">Venue</div>
+      <strong>कल्पना तुळसांगण लॉन्स</strong><br>
+      Ajang, Malegaon
+    </div>
+
+    <section class="rsvp" id="rsvp">
+      <h2>Kindly Reply</h2>
+      <p class="sub">Your presence will make our day more special.</p>
+      <form id="rsvpForm">
+        <label for="guestName">Your name</label>
+        <input id="guestName" name="name" autocomplete="name" maxlength="80" required placeholder="Enter your full name">
+        <label>Will you be joining us?</label>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attending" value="Yes" required> Joyfully accept</label>
+          <label class="choice"><input type="radio" name="attending" value="No" required> Regretfully decline</label>
+        </div>
+        <label for="count">Number of guests (including you)</label>
+        <select id="count" name="count"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option></select>
+        <button class="btn" type="submit" id="saveBtn">Submit RSVP</button>
+        <button class="btn secondary" type="button" id="waBtn">Reply on WhatsApp</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <a class="wa-link" id="waLink" target="_blank" rel="noopener">Continue to WhatsApp</a>
+      </form>
+    </section>
+
+    <details class="admin">
+      <summary>PRIVATE FAMILY PAGE</summary>
+      <div class="admin-panel">
+        <label for="adminPassword">Family password</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter private password">
+        <button class="btn" id="adminBtn" type="button">View guest total</button>
+        <div class="guest-total" id="guestTotal" aria-live="polite"></div>
+        <p class="status" id="adminStatus"></p>
+      </div>
+    </details>
+
+    <footer><div class="tiny-flower">❀ ✿ ❀</div>Made with love for Janhavi & Avinash</footer>
+  </main>
+</div>
+<script>
+/*
+SETUP:
+1) Deploy the Apps Script code in the HTML comment at the end of this file as a Google Apps Script Web App.
+2) Set the Web App URL below. Do not put the family password in this file.
+3) Deploy as "Execute as: Me" and grant access to "Anyone". The admin password is checked by Apps Script.
+*/
+const APPS_SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const WEDDING = {
+  title: "Wedding of Janhavi & Avinash",
+  startLocal: "2027-01-20T12:00:00",
+  venue: "कल्पना तुळसांगण लॉन्स, Ajang (Malegaon)",
+  whatsapp: "919307942664"
+};
+
+const cover=document.getElementById("cover"), envelope=document.getElementById("envelope");
+function openEnvelope(){
+  if(envelope.classList.contains("is-open")) return;
+  envelope.classList.add("is-open");
+  const petals=document.getElementById("petals");
+  for(let i=0;i<30;i++){
+    const p=document.createElement("i");p.className="petal";
+    p.style.left=(Math.random()*100)+"%";
+    p.style.animationDelay=(Math.random()*1.1)+"s";
+    p.style.setProperty("--drift",((Math.random()-.5)*150)+"px");
+    p.style.transform="rotate("+(Math.random()*180)+"deg)";
+    petals.appendChild(p);
+  }
+  setTimeout(()=>cover.classList.add("opened"),850);
+}
+envelope.addEventListener("click",openEnvelope);
+envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnvelope();}});
+
+function localDateParts(){
+  const d=new Date(WEDDING.startLocal);
+  const pad=n=>String(n).padStart(2,"0");
+  return {d, stamp:d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00"};
+}
+function addToCalendar(){
+  const {d,stamp}=localDateParts();
+  const end=new Date(d.getTime()+2*60*60*1000);
+  const pad=n=>String(n).padStart(2,"0");
+  const endStamp=end.getFullYear()+pad(end.getMonth()+1)+pad(end.getDate())+"T"+pad(end.getHours())+pad(end.getMinutes())+"00";
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding Invite//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:janhavi-avinash-wedding-20270120@invite","DTSTART:"+stamp,"DTEND:"+endStamp,"SUMMARY:"+WEDDING.title,"LOCATION:"+WEDDING.venue,"DESCRIPTION:We look forward to celebrating with you.","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="Janhavi-Avinash-Wedding.ics";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  const startUtc=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const endUtc=new Date(end.getTime()-end.getTimezoneOffset()*60000).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(WEDDING.title)+"&dates="+startUtc+"/"+endUtc+"&location="+encodeURIComponent(WEDDING.venue)+"&details="+encodeURIComponent("We look forward to celebrating with you.");
+  const choice=confirm("Press OK for Google Calendar, or Cancel to download the .ics calendar file.");
+  if(choice) window.location.href=g;
+}
+document.getElementById("dateCard").addEventListener("click",addToCalendar);
+document.getElementById("dateCard").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();addToCalendar();}});
+
+function configReady(){
+  return APPS_SCRIPT_URL.startsWith("https://script.google.com/macros/s/") && APPS_SCRIPT_URL.endsWith("/exec");
+}
+async function callAppsScript(payload){
+  if(!configReady()) throw new Error("The RSVP service is not connected yet. The website owner must add the Apps Script Web App URL.");
+  const response=await fetch(APPS_SCRIPT_URL,{
+    method:"POST",mode:"cors",redirect:"follow",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(payload)
+  });
+  if(!response.ok) throw new Error("The server did not confirm the request. Please try again.");
+  const result=await response.json();
+  if(!result || result.ok!==true) throw new Error(result&&result.error?result.error:"The server did not confirm the request.");
+  return result;
+}
+function formData(){
+  const name=document.getElementById("guestName").value.trim();
+  const attending=document.querySelector('input[name="attending"]:checked')?.value;
+  const count=Number(document.getElementById("count").value);
+  if(!name||!attending||!Number.isInteger(count)||count<1||count>10) throw new Error("Please enter your name, choose yes or no, and select a guest count.");
+  return {name,attending,count:attending==="Yes"?count:0};
+}
+async function saveReply(){
+  const data=formData();
+  const result=await callAppsScript({action:"rsvp",...data});
+  if(result.ok!==true) throw new Error("The server did not confirm the save.");
+  document.getElementById("status").textContent="Your RSVP is saved. Thank you!";
+  return data;
+}
+document.getElementById("rsvpForm").addEventListener("submit",async e=>{
+  e.preventDefault();const btn=document.getElementById("saveBtn"),status=document.getElementById("status");
+  btn.disabled=true;status.textContent="Sending your reply…";document.getElementById("waLink").style.display="none";
+  try{await saveReply();}
+  catch(err){status.textContent=err.message||"Could not confirm your RSVP. Please try again.";}
+  finally{btn.disabled=false;}
+});
+document.getElementById("waBtn").addEventListener("click",async()=>{
+  const btn=document.getElementById("waBtn"),status=document.getElementById("status"),link=document.getElementById("waLink");
+  btn.disabled=true;status.textContent="Saving your reply before opening WhatsApp…";link.style.display="none";
+  try{
+    const d=await saveReply();
+    const message=`Wedding RSVP — Janhavi & Avinash\nName: ${d.name}\nAttending: ${d.attending}\nGuests: ${d.count}`;
+    link.href="https://wa.me/"+WEDDING.whatsapp+"?text="+encodeURIComponent(message);
+    link.style.display="block";link.textContent="Tap here to continue to WhatsApp";
+    status.textContent="RSVP saved successfully. You can now continue to WhatsApp.";
+  }catch(err){status.textContent=err.message||"Could not confirm the save. WhatsApp has not been opened.";}
+  finally{btn.disabled=false;}
+});
+document.getElementById("adminBtn").addEventListener("click",async()=>{
+  const btn=document.getElementById("adminBtn"),status=document.getElementById("adminStatus"),total=document.getElementById("guestTotal");
+  btn.disabled=true;status.textContent="Checking password…";total.textContent="";
+  try{
+    const password=document.getElementById("adminPassword").value;
+    if(!password) throw new Error("Enter the family password.");
+    const result=await callAppsScript({action:"adminTotal",password});
+    if(result.ok!==true||!Number.isFinite(Number(result.totalGuests))) throw new Error("The server did not return a confirmed guest total.");
+    total.textContent="Confirmed guests: "+result.totalGuests;
+    status.textContent="Private total loaded.";
+  }catch(err){status.textContent=err.message||"Unable to verify password or load guest total.";}
+  finally{btn.disabled=false;}
+});
+</script>
+
+<!--
+GOOGLE APPS SCRIPT BACKEND — copy everything in this comment into Code.gs
+Create a Google Sheet, open Extensions > Apps Script, paste this code, and set
+ADMIN_PASSWORD to a strong private password. Deploy > New deployment > Web app:
+Execute as: Me; Who has access: Anyone. Copy the /exec URL into APPS_SCRIPT_URL.
+
+const SHEET_NAME = "Wedding RSVPs";
+const ADMIN_PASSWORD = "REPLACE_WITH_A_STRONG_PRIVATE_PASSWORD";
+
+function doPost(e) {
+  try {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    if (body.action === "adminTotal") {
+      // Verify the password BEFORE opening or reading the RSVP sheet.
+      if (String(body.password || "") !== ADMIN_PASSWORD) {
+        return json({ok:false, error:"Incorrect family password."});
+      }
+      const sheet = getSheet();
+      const rows = sheet.getDataRange().getValues();
+      let total = 0;
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][2]) === "Yes") total += Number(rows[i][3]) || 0;
+      }
+      return json({ok:true, totalGuests:total});
+    }
+
+    if (body.action === "rsvp") {
+      const name = String(body.name || "").trim();
+      const attending = String(body.attending || "");
+      const count = Number(body.count);
+      if (!name || name.length > 80 || !["Yes","No"].includes(attending) ||
+          !Number.isInteger(count) || count < 0 || count > 10 ||
+          (attending === "No" && count !== 0) ||
+          (attending === "Yes" && count < 1)) {
+        return json({ok:false, error:"Please check your RSVP details."});
+      }
+
+      const lock = LockService.getScriptLock();
+      lock.waitLock(10000);
+      try {
+        const sheet = getSheet();
+        const key = name.toLocaleLowerCase();
+        const values = sheet.getDataRange().getValues();
+        let targetRow = 0;
+        for (let i = 1; i < values.length; i++) {
+          if (String(values[i][1]).trim().toLocaleLowerCase() === key) {
+            targetRow = i + 1;
+            break;
+          }
+        }
+        const record = [new Date(), name, attending, count];
+        if (targetRow) sheet.getRange(targetRow, 1, 1, 4).setValues([record]);
+        else sheet.appendRow(record);
+        SpreadsheetApp.flush();
+        return json({ok:true, saved:true, replaced:!!targetRow});
+      } finally {
+        lock.releaseLock();
+      }
+    }
+    return json({ok:false, error:"Unknown request."});
+  } catch (err) {
+    return json({ok:false, error:"Server error: " + err.message});
+  }
+}
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(["Updated at", "Name", "Attending", "Guest count"]);
+  }
+  return sheet;
+}
+
+function json(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+-->
+</body>
+</html>
